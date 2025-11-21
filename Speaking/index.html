@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Checkout • Training Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Educational payment scam demo page for presentations." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="bg-grad"></div>
+  <div class="bg-noise"></div>
+
+  <main class="layout">
+    <!-- LEFT PANEL: explanation -->
+    <section class="panel panel-left">
+      <div class="pill-row">
+        <span class="pill pill-demo">Training Demo</span>
+        <span class="pill pill-warning">Do not enter real card details</span>
+      </div>
+
+      <h1 class="headline">"Secure" Checkout Screen</h1>
+      <p class="lead">
+        This page is a <strong>scam awareness simulator</strong>. It shows how
+        a clean, professional-looking checkout form can trick people into
+        entering <strong>full credit card details</strong> on an untrusted site.
+      </p>
+
+      <ul class="bullets">
+        <li>Polished design that looks like a real shopping site</li>
+        <li>Requests card number, expiry, CVV, and billing info</li>
+        <li>No data is sent or stored on any server — everything stays in this browser tab</li>
+      </ul>
+
+      <p class="hint">
+        In a real scam, the same type of form could quietly send your card
+        data to criminals as soon as you click "Pay".
+      </p>
+    </section>
+
+    <!-- RIGHT PANEL: checkout + reveal + db -->
+    <section class="panel panel-right">
+      <!-- State 1: fake checkout -->
+      <div class="state state-checkout" id="state-checkout">
+        <div class="checkout-card">
+          <header class="checkout-header">
+            <div class="logo-mark">
+              <span class="logo-square logo-square-1"></span>
+              <span class="logo-square logo-square-2"></span>
+            </div>
+            <div class="checkout-title-wrap">
+              <h2 class="checkout-title">Secure Checkout</h2>
+              <p class="checkout-subtitle">Order #D-48291</p>
+            </div>
+          </header>
+
+          <div class="summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span class="summary-value">$48.90</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span class="summary-value">Free</span>
+            </div>
+            <div class="summary-row summary-row-total">
+              <span>Total</span>
+              <span class="summary-value">$48.90</span>
+            </div>
+          </div>
+
+          <form class="form" id="payment-form" autocomplete="off">
+            <label class="field">
+              <span class="field-label">Name on card</span>
+              <input
+                type="text"
+                id="name"
+                placeholder="JOHN DOE"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Card number</span>
+              <div class="field-inline">
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9 ]*"
+                  id="card-number"
+                  placeholder="1234 5678 9012 3456"
+                  autocomplete="off"
+                  required
+                />
+                <div class="card-icons">
+                  <span class="card-dot card-dot-1"></span>
+                  <span class="card-dot card-dot-2"></span>
+                </div>
+              </div>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">Expiry</span>
+                <input
+                  type="text"
+                  id="expiry"
+                  placeholder="MM/YY"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span class="field-label">CVV</span>
+                <input
+                  type="password"
+                  id="cvv"
+                  placeholder="***"
+                  maxlength="4"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Billing ZIP / Postcode</span>
+              <input
+                type="text"
+                id="zip"
+                placeholder="12345"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <div class="notice">
+              <span class="notice-dot"></span>
+              <p>
+                This is <strong>not</strong> a real shop. This demo is used to
+                show how people hand over card details to convincing fake sites.
+                Please only use fake / demo card information.
+              </p>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              Pay $48.90
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- State 2: reveal + db -->
+      <div class="state state-reveal hidden" id="state-reveal">
+        <div class="reveal-card">
+          <span class="pill pill-gotcha">Gotcha (Safely!)</span>
+          <h2 class="reveal-title">You just used a fake checkout 😬</h2>
+          <p class="reveal-text">
+            Don&rsquo;t worry &mdash; this screen is <strong>only a training demo</strong>.
+            Your card details were <strong>not</strong> sent to any server and nothing was stored
+            outside of this page.
+          </p>
+
+          <div class="reveal-grid">
+            <div class="reveal-item">
+              <h3>What you almost did</h3>
+              <p>
+                You were willing to type your <strong>full card number</strong>,
+                <strong>expiry</strong> and <strong>CVV</strong> just because
+                the page looked professional and mentioned "Secure Checkout".
+              </p>
+            </div>
+            <div class="reveal-item">
+              <h3>What real scammers do</h3>
+              <p>
+                On real scam sites, the moment you click "Pay", your details are
+                sent straight to an attacker&rsquo;s server. They can then make
+                purchases, sell your card or combine it with other data to steal
+                your identity.
+              </p>
+            </div>
+            <div class="reveal-item">
+              <h3>How to stay safe</h3>
+              <p>
+                Always check the <strong>website address</strong>, use
+                <strong>trusted apps</strong> or bookmarks, and avoid entering
+                payment details on sites reached via random links or QR codes.
+              </p>
+            </div>
+          </div>
+
+          <p class="reveal-footer">
+            This simulator is designed for awareness only. No card data left your
+            device. The table below shows a <strong>local demo</strong> of what
+            an attacker&rsquo;s database could look like, using the data you just entered
+            (with your card number and CVV masked for safety).
+          </p>
+
+          <!-- Fake "hacker database" simulator -->
+          <div class="db-sim hidden" id="db-sim">
+            <div class="db-sim-header">
+              <span class="db-sim-dot db-sim-dot-red"></span>
+              <span class="db-sim-dot db-sim-dot-yellow"></span>
+              <span class="db-sim-dot db-sim-dot-green"></span>
+              <span class="db-sim-title">stolen_cards (demo only, data never leaves this page)</span>
+            </div>
+            <div class="db-sim-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>card_holder</th>
+                    <th>card_number</th>
+                    <th>expiry</th>
+                    <th>cvv</th>
+                    <th>zip</th>
+                    <th>captured_at</th>
+                  </tr>
+                </thead>
+                <tbody id="db-body">
+                  <tr>
+                    <td>10231</td>
+                    <td>Alice Example</td>
+                    <td>**** **** **** 4242</td>
+                    <td>08/27</td>
+                    <td>***</td>
+                    <td>90210</td>
+                    <td>2025-11-21 09:13</td>
+                  </tr>
+                  <tr>
+                    <td>10232</td>
+                    <td>Bob Demo</td>
+                    <td>**** **** **** 1111</td>
+                    <td>03/26</td>
+                    <td>***</td>
+                    <td>10001</td>
+                    <td>2025-11-21 09:14</td>
+                  </tr>
+                  <tr>
+                    <td>10233</td>
+                    <td>Chris Sample</td>
+                    <td>**** **** **** 9876</td>
+                    <td>12/25</td>
+                    <td>***</td>
+                    <td>75001</td>
+                    <td>2025-11-21 09:15</td>
+                  </tr>
+                  <!-- User row will be appended here by script.js -->
+                </tbody>
+              </table>
+            </div>
+            <p class="db-sim-footer">
+              These rows are <strong>demo data only</strong>. The last row uses the
+              values you just typed, with your card number and CVV masked.
+              In a real attack, scammers can store the full, unmasked values here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Graphical popup modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-icon">😈</div>
+      <h2 class="modal-title">congratulation your data is unsecured now.</h2>
+      <p class="modal-text">
+        In a real scam, everything you just typed could have been sent straight to an attacker.
+        Here it&rsquo;s only a <strong>local demo</strong> inside this browser tab &mdash;
+        but the risk in real life is very real.
+      </p>
+      <button class="modal-button" id="modal-close-btn">Show the hacker's database</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
